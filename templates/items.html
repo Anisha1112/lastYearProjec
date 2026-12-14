@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items | BacktoYou</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Backto<span>You</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report/lost">Report Lost</a>
+        <a href="/report/found">Report Found</a>
+        <a href="/items">Browse Items</a>
+        <a href="/matches">AI Matches</a>
+    </nav>
+</header>
+
+<main class="items-page">
+
+    <section class="items-heading">
+        <p class="tagline">AIRPORT LOST AND FOUND</p>
+        <h1>Browse Reported Items</h1>
+        <p>Explore lost and found belongings reported by users.</p>
+
+        <div class="items-actions">
+            <a href="/report/lost" class="btn btn-primary">
+                + Report Lost Item
+            </a>
+            <a href="/report/found" class="btn btn-secondary">
+                + Report Found Item
+            </a>
+        </div>
+    </section>
+
+    <section class="items-section">
+        <div class="items-summary">
+            <h2>All Reports</h2>
+            <span>{{ items|length }} report(s)</span>
+        </div>
+
+        {% if items %}
+        <div class="items-grid">
+
+            {% for item in items %}
+            <article class="item-card">
+
+                {% if item.image_filename %}
+                <img
+                    class="item-image"
+                    src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}"
+                    alt="Image of {{ item.item_name }}">
+                {% else %}
+                <div class="item-placeholder">
+                    <span>📦</span>
+                    <p>No image available</p>
+                </div>
+                {% endif %}
+
+                <div class="item-card-content">
+
+                    <div class="item-badges">
+                        {% if item.report_type == "Lost" %}
+                        <span class="status-badge lost-badge">
+                            Lost Item
+                        </span>
+                        {% else %}
+                        <span class="status-badge found-badge">
+                            Found Item
+                        </span>
+                        {% endif %}
+
+                        <span class="category-label">
+                            {{ item.category }}
+                        </span>
+                    </div>
+
+                    <h3>{{ item.item_name }}</h3>
+
+                    <p class="item-description">
+                        {{ item.description }}
+                    </p>
+
+                    <div class="item-details">
+
+                        <p>
+                            <strong>Airport:</strong>
+                            {{ item.airport }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ item.location }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ item.report_date }}
+                        </p>
+
+                        {% if item.report_time %}
+                        <p>
+                            <strong>Time:</strong>
+                            {{ item.report_time }}
+                        </p>
+                        {% endif %}
+
+                        <p>
+                            <strong>Report ID:</strong>
+                            {{ item.id }}
+                        </p>
+
+                        <hr>
+
+                        <h4>Reporter Information</h4>
+
+                        <p>
+                            <strong>Name:</strong>
+                            {{ item.contact_name or 'Not provided' }}
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            {{ item.email or 'Not provided' }}
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong>
+                            {{ item.phone or 'Not provided' }}
+                        </p>
+
+                    </div>
+
+                </div>
+            </article>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🔎</div>
+            <h2>No Reports Yet</h2>
+            <p>
+                No lost or found items have been reported yet.
+                Submit a report to see it displayed here.
+            </p>
+
+            <div class="items-actions">
+                <a href="/report/lost" class="btn btn-primary">
+                    Report Lost Item
+                </a>
+                <a href="/report/found" class="btn btn-secondary">
+                    Report Found Item
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 BacktoYou | AI-Based Lost and Found System for Airport</p>
+    <p>Helping passengers reconnect with their belongings.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Passenger Dashboard | BacktoYou{% endblock %}
+
+{% block content %}
+
+<div class="auth-container dashboard-container">
+
+    <h2>Welcome, {{ user_name }}!</h2>
+
+    <p class="dashboard-subtitle">
+        Welcome to your BacktoYou passenger dashboard.
+    </p>
+
+    <div class="activity-section">
+        <h3>Your Activity</h3>
+
+        <div class="report-count">
+            <span>Total Lost-Item Reports</span>
+            <strong>{{ total_reports }}</strong>
+        </div>
+    </div>
+
+    <h3 class="action-heading">What would you like to do?</h3>
+
+    <div class="dashboard-buttons">
+
+        <a href="{{ url_for('report_lost') }}"
+           class="dashboard-btn lost-btn">
+            <span class="btn-icon">📦</span>
+            <span>Report a Lost Item</span>
+        </a>
+
+        <a href="{{ url_for('my_reports') }}"
+           class="dashboard-btn reports-btn">
+            <span class="btn-icon">📋</span>
+            <span>View My Reports</span>
+        </a>
+
+        <a href="{{ url_for('browse_items') }}"
+           class="dashboard-btn browse-btn">
+            <span class="btn-icon">🔍</span>
+            <span>Browse Items</span>
+        </a>
+
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('user_logout') }}"
+          class="logout-form">
+
+        <button type="submit" class="logout-btn">
+            Logout
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

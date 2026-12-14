@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BacktoYou | Airport Lost and Found</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Backto<span>You</span></span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/report/lost">Report Lost</a>
+            <a href="/report/found">Report Found</a>
+            <a href="/items">Browse Items</a>
+            <a href="/matches">AI Matches</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">AIRPORT LOST AND FOUND ASSISTANT</p>
+
+            <h1>Lost Something at the Airport?</h1>
+
+            <p class="hero-description">
+                Don't worry! BacktoYou helps passengers report lost items,
+                register found belongings, and discover possible matches
+                using AI-powered semantic search.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/report/lost" class="btn btn-primary">
+                    Report Lost Item
+                </a>
+
+                <a href="/report/found" class="btn btn-secondary">
+                    Report Found Item
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-icon" aria-hidden="true">
+            <div class="icon-circle">✈</div>
+            <div class="floating-card">
+                <span class="check-icon">✓</span>
+                Find your belongings
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-heading">
+            <p class="tagline">HOW IT WORKS</p>
+            <h2>Find What Matters to You</h2>
+            <p>
+                A simple way to report and search for lost belongings.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🔎</div>
+                <h3>Report Lost Item</h3>
+                <p>
+                    Tell us about your missing bag, phone, documents,
+                    or other personal belongings.
+                </p>
+                <a href="/report/lost" class="card-link">
+                    Report an Item →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Report Found Item</h3>
+                <p>
+                    Help passengers recover their belongings by
+                    reporting an item you have found.
+                </p>
+                <a href="/report/found" class="card-link">
+                    Report Found Item →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Search</h3>
+                <p>
+                    Search reported items and work toward matching
+                    descriptions with semantic AI technology.
+                </p>
+                <a href="/items" class="card-link">
+                    Browse Items →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Information Banner -->
+    <section class="info-banner">
+        <div>
+            <h2>Every lost item deserves a second chance.</h2>
+            <p>
+                Start by reporting an item or browsing existing reports.
+            </p>
+        </div>
+
+        <a href="/items" class="btn btn-light">Explore Items</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 BacktoYou | AI-Based Lost and Found System for Airport
+        </p>
+        <p>Helping passengers reconnect with their belongings.</p>
+    </footer>
+
+</body>
+</html>

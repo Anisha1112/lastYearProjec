@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Matches | BacktoYou</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Backto<span>You</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report/lost">Report Lost</a>
+        <a href="/report/found">Report Found</a>
+        <a href="/items">Browse Items</a>
+        <a href="/matches">AI Matches</a>
+    </nav>
+</header>
+
+<main class="items-page">
+    <section class="items-heading">
+        <p class="tagline">SBERT SEMANTIC SEARCH</p>
+        <h1>AI-Powered Item Matches</h1>
+        <p>Compare lost and found reports using semantic similarity.</p>
+    </section>
+
+    <section class="items-section">
+        {% if matches %}
+            <div class="items-grid">
+                {% for match in matches %}
+                <article class="item-card">
+                    <div class="item-card-content">
+                        <span class="status-badge lost-badge">
+                            Lost Item
+                        </span>
+
+                        <h3>{{ match.lost.item_name }}</h3>
+                        <p>{{ match.lost.description }}</p>
+                        <p><strong>Category:</strong>
+                            {{ match.lost.category }}</p>
+                        <p><strong>Airport:</strong>
+                            {{ match.lost.airport }}</p>
+
+                        <hr>
+
+                        <span class="status-badge found-badge">
+                            Found Item
+                        </span>
+
+                        <h3>{{ match.found.item_name }}</h3>
+                        <p>{{ match.found.description }}</p>
+                        <p><strong>Category:</strong>
+                            {{ match.found.category }}</p>
+                        <p><strong>Airport:</strong>
+                            {{ match.found.airport }}</p>
+
+                        <hr>
+
+                        
+<h3>Text Similarity: {{ match.score }}%</h3>
+
+{% if match.lost.image_filename and match.found.image_filename %}
+    <div class="image-comparison">
+        <div>
+            <p><strong>Lost Item Image</strong></p>
+            <img
+                src="{{ url_for('static', filename='uploads/' + match.lost.image_filename) }}"
+                alt="Lost item"
+                style="width: 100%; max-width: 250px; border-radius: 10px;"
+            >
+        </div>
+
+        <div>
+            <p><strong>Found Item Image</strong></p>
+            <img
+                src="{{ url_for('static', filename='uploads/' + match.found.image_filename) }}"
+                alt="Found item"
+                style="width: 100%; max-width: 250px; border-radius: 10px;"
+            >
+        </div>
+    </div>
+
+    {% if match.image_score is not none %}
+        <h3>Image Similarity: {{ match.image_score }}%</h3>
+    {% else %}
+        <p>Image comparison could not be completed.</p>
+    {% endif %}
+{% else %}
+    <p>Upload images for both reports to calculate image similarity.</p>
+{% endif %}
+
+<p>
+    Similarity scores help identify possible matches.
+    Always verify the item before returning it.
+</p>
+
+
+                        
+
+                       <p>
+                         Text and image similarity scores help identify possible matches.
+                            Always verify the item's details before returning it.
+                        </p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h2>No comparisons available</h2>
+                <p>
+                    Submit at least one lost report and one found
+                    report to compare them.
+                </p>
+                <a href="/report/lost" class="btn btn-primary">
+                    Report Lost Item
+                </a>
+                <a href="/report/found" class="btn btn-secondary">
+                    Report Found Item
+                </a>
+            </div>
+        {% endif %}
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 BacktoYou | AI-Based Lost and Found System for Airport</p>
+</footer>
+
+</body>
+</html>

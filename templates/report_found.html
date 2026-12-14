@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item | BacktoYou</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Backto<span>You</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report/lost">Report Lost</a>
+        <a href="/report/found">Report Found</a>
+        <a href="/items">Browse Items</a>
+         <a href="/matches">AI Matches</a>
+    </nav>
+</header>
+
+<main class="form-page">
+    <section class="form-heading">
+        <p class="tagline">AIRPORT LOST AND FOUND</p>
+        <h1>Report a Found Item</h1>
+        <p>Help someone recover their missing belongings.</p>
+    </section>
+
+    {% if success %}
+        <div class="success-message">{{ success }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form class="report-form"
+          action="{{ url_for('report_found') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <h2>Found Item Information</h2>
+
+        <div class="form-group">
+            <label for="item_name">Item Name *</label>
+            <input type="text" id="item_name" name="item_name"
+                   placeholder="e.g. Blue handbag" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Item Category *</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Bags and Luggage">Bags and Luggage</option>
+                <option value="Documents">Documents</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Jewellery">Jewellery</option>
+                <option value="Keys">Keys</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Item Description *</label>
+            <textarea id="description" name="description" rows="4"
+                      placeholder="Describe the item's colour, brand, or features"
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="item_image">Upload Item Image (optional)</label>
+            <input type="file" id="item_image" name="item_image"
+                   accept=".jpg,.jpeg,.png,.webp">
+            <small>JPG, JPEG, PNG, or WEBP; maximum 5 MB.</small>
+        </div>
+
+        <h2>Where and When Was It Found?</h2>
+
+        <div class="form-group">
+            <label for="airport">Airport Name *</label>
+            <input type="text" id="airport" name="airport"
+                   placeholder="Enter airport name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Specific Location *</label>
+            <input type="text" id="location" name="location"
+                   placeholder="e.g. Waiting area, Gate 3, or baggage claim"
+                   required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="found_date">Date Found *</label>
+                <input type="date" id="found_date" name="found_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="found_time">Approximate Time</label>
+                <input type="time" id="found_time" name="found_time">
+            </div>
+        </div>
+
+        <h2>Your Contact Information</h2>
+
+        <div class="form-group">
+            <label for="contact_name">Your Name *</label>
+            <input type="text" id="contact_name" name="contact_name"
+                   placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email"
+                       placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone"
+                       pattern="[0-9+() -]{7,20}"
+                       title="Enter a valid phone number"
+                       placeholder="Enter phone number" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-btn">
+            Submit Found Item Report
+        </button>
+
+        <p class="form-note">Fields marked * are required.</p>
+    </form>
+
+    <p class="back-link"><a href="/">← Back to Home</a></p>
+</main>
+
+<footer>
+    <p>© 2026 BacktoYou | AI-Based Lost and Found System for Airport</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>My Lost Item Reports</h2>
+
+    {% if reports %}
+        {% for report in reports %}
+            <div class="report-card">
+                <h3>{{ report.item_name }}</h3>
+                <p><strong>Report ID:</strong> {{ report.id }}</p>
+                <p><strong>Category:</strong> {{ report.category }}</p>
+                <p><strong>Airport:</strong> {{ report.airport }}</p>
+                <p><strong>Location:</strong> {{ report.location }}</p>
+                <p><strong>Date:</strong> {{ report.report_date }}</p>
+                <p><strong>Description:</strong> {{ report.description }}</p>
+
+                {% if report.image_filename %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + report.image_filename) }}"
+                        alt="Reported item"
+                        width="150"
+                    >
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not submitted any lost-item reports yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('user_dashboard') }}">Back to Dashboard</a>
+</div>
+{% endblock %}
